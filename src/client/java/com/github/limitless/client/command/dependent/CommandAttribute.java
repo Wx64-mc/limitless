@@ -104,21 +104,6 @@ public class CommandAttribute implements BasicDependentCommand {
                 */
 
         );
-        root.then(literal("resource")
-                .then(argument("target", ClientResourceArgument.resource(buildContext, Registries.ATTRIBUTE))
-                        .executes(context ->{
-                            Holder.Reference<Attribute> attributeReference = ClientResourceArgument.getResource(context,"target",Registries.ATTRIBUTE);
-                            AttributeInstance attributeInstance = context.getSource().getPlayer().getAttribute(attributeReference);
-                            if (attributeInstance != null) {
-                                attributeInstance.setBaseValue(0.1);
-                            }
-                            context.getSource().sendFeedback(Component.literal("This command will set the related attribute (a resource type)'s instance's base value to 0.1"));
-                            context.getSource().sendError(Component.literal("Test usage only. It seems like I copied so much code from Mojang"));
-                            return 0;
-                        })
-                )
-
-        );
     }
 
 }

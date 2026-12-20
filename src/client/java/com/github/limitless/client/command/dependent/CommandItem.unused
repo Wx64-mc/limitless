@@ -1,0 +1,26 @@
+package com.github.limitless.client.command.dependent;
+
+import com.github.limitless.client.command.BasicDependentCommand;
+import com.github.limitless.client.command.arguments.ItemStackArgument;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.minecraft.world.entity.player.Inventory;
+
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
+
+public class CommandItem implements BasicDependentCommand {
+
+    @Override
+    public void sub(LiteralArgumentBuilder<FabricClientCommandSource> root) {
+        root.then(literal("item")
+                .then(argument("itemStack", ItemStackArgument.itemStack())
+                        .executes(context -> {
+                            Inventory inv = context.getSource().getPlayer().getInventory();
+                            inv.setSelectedItem(ItemStackArgument.getItemStack(context, "itemStack"));
+                            return 1;
+                        })
+                )
+        );
+    }
+}

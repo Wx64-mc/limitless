@@ -1,0 +1,36 @@
+{
+  "stats": {
+    "minecraft:used": {
+      "minecraft:white_wool": 12
+    },
+    "minecraft:killed": {
+      "minecraft:sheep": 1,
+      "minecraft:cow": 4
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 146,
+      "minecraft:walk_one_cm": 2086,
+      "minecraft:leave_game": 1,
+      "minecraft:mob_kills": 5,
+      "minecraft:damage_taken": 1170,
+      "minecraft:play_time": 5793,
+      "minecraft:damage_dealt": 480,
+      "minecraft:jump": 57,
+      "minecraft:time_since_death": 123,
+      "minecraft:sprint_one_cm": 63,
+      "minecraft:fall_one_cm": 3000,
+      "minecraft:total_world_time": 5807,
+      "minecraft:fly_one_cm": 32184,
+      "minecraft:crouch_one_cm": 49,
+      "minecraft:sneak_time": 128,
+      "minecraft:deaths": 4
+    },
+    "minecraft:picked_up": {
+      "minecraft:white_wool": 1,
+      "minecraft:mutton": 1,
+      "minecraft:leather": 5,
+      "minecraft:beef": 9
+    }
+  },
+  "DataVersion": 4903
+}

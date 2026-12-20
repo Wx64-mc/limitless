@@ -1,0 +1,678 @@
+Classfile jar:file:///D:/Desktop/Mod%20dev/limitless/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-043a8b3edf/26.2/minecraft-common-043a8b3edf-26.2.jar!/net/minecraft/network/codec/ByteBufCodecs.class
+  Last modified 2026Äê8ÔÂ17ÈÕ; size 28364 bytes
+  SHA-256 checksum e21586c3b7e82b393d31eba036a411abb764e252931e6603c9ac7d54f6a0ccb9
+  Compiled from "ByteBufCodecs.java"
+public interface net.minecraft.network.codec.ByteBufCodecs {
+  public static final int MAX_INITIAL_COLLECTION_SIZE;
+    descriptor: I
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Boolean> BOOL;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Byte> BYTE;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Float> ROTATION_BYTE;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Short> SHORT;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Integer> UNSIGNED_SHORT;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Integer> INT;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Integer> VAR_INT;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.util.OptionalInt> OPTIONAL_VAR_INT;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Long> LONG;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Long> VAR_LONG;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Float> FLOAT;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Double> DOUBLE;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, byte[]> BYTE_ARRAY;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, long[]> LONG_ARRAY;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.String> STRING_UTF8;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.nbt.Tag> TAG;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.nbt.Tag> TRUSTED_TAG;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.nbt.CompoundTag> COMPOUND_TAG;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.nbt.CompoundTag> TRUSTED_COMPOUND_TAG;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.util.Optional<net.minecraft.nbt.CompoundTag>> OPTIONAL_COMPOUND_TAG;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, org.joml.Vector3fc> VECTOR3F;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, org.joml.Quaternionfc> QUATERNIONF;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Integer> CONTAINER_ID;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, com.mojang.authlib.properties.PropertyMap> GAME_PROFILE_PROPERTIES;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.String> PLAYER_NAME;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, com.mojang.authlib.GameProfile> GAME_PROFILE;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.Integer> RGB_COLOR;
+    descriptor: Lnet/minecraft/network/codec/StreamCodec;
+
+  public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, byte[]> byteArray(int);
+    descriptor: (I)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #55                 // class net/minecraft/network/codec/ByteBufCodecs$11
+       3: dup
+       4: iload_0
+       5: invokespecial #142                // Method net/minecraft/network/codec/ByteBufCodecs$11."<init>":(I)V
+       8: areturn
+
+  public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.lang.String> stringUtf8(int);
+    descriptor: (I)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #49                 // class net/minecraft/network/codec/ByteBufCodecs$14
+       3: dup
+       4: iload_0
+       5: invokespecial #146                // Method net/minecraft/network/codec/ByteBufCodecs$14."<init>":(I)V
+       8: areturn
+
+  public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.util.Optional<net.minecraft.nbt.Tag>> optionalTagCodec(java.util.function.Supplier<net.minecraft.nbt.NbtAccounter>);
+    descriptor: (Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #47                 // class net/minecraft/network/codec/ByteBufCodecs$15
+       3: dup
+       4: aload_0
+       5: invokespecial #153                // Method net/minecraft/network/codec/ByteBufCodecs$15."<init>":(Ljava/util/function/Supplier;)V
+       8: areturn
+
+  public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.nbt.Tag> tagCodec(java.util.function.Supplier<net.minecraft.nbt.NbtAccounter>);
+    descriptor: (Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #45                 // class net/minecraft/network/codec/ByteBufCodecs$16
+       3: dup
+       4: aload_0
+       5: invokespecial #158                // Method net/minecraft/network/codec/ByteBufCodecs$16."<init>":(Ljava/util/function/Supplier;)V
+       8: areturn
+
+  public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.nbt.CompoundTag> compoundTagCodec(java.util.function.Supplier<net.minecraft.nbt.NbtAccounter>);
+    descriptor: (Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: invokestatic  #162                // InterfaceMethod tagCodec:(Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+       4: invokedynamic #181,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       9: invokedynamic #188,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+      14: invokeinterface #192,  3          // InterfaceMethod net/minecraft/network/codec/StreamCodec.map:(Ljava/util/function/Function;Ljava/util/function/Function;)Lnet/minecraft/network/codec/StreamCodec;
+      19: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, T> fromCodecTrusted(com.mojang.serialization.Codec<T>);
+    descriptor: (Lcom/mojang/serialization/Codec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: invokedynamic #210,  0            // InvokeDynamic #2:get:()Ljava/util/function/Supplier;
+       6: invokestatic  #214                // InterfaceMethod fromCodec:(Lcom/mojang/serialization/Codec;Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+       9: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, T> fromCodec(com.mojang.serialization.Codec<T>);
+    descriptor: (Lcom/mojang/serialization/Codec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: invokedynamic #221,  0            // InvokeDynamic #3:get:()Ljava/util/function/Supplier;
+       6: invokestatic  #214                // InterfaceMethod fromCodec:(Lcom/mojang/serialization/Codec;Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+       9: areturn
+
+  public static <T, B extends io.netty.buffer.ByteBuf, V> net.minecraft.network.codec.StreamCodec$CodecOperation<B, T, V> fromCodec(com.mojang.serialization.DynamicOps<T>, com.mojang.serialization.Codec<V>);
+    descriptor: (Lcom/mojang/serialization/DynamicOps;Lcom/mojang/serialization/Codec;)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokedynamic #234,  0            // InvokeDynamic #4:apply:(Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/DynamicOps;)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+       7: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, T> fromCodec(com.mojang.serialization.Codec<T>, java.util.function.Supplier<net.minecraft.nbt.NbtAccounter>);
+    descriptor: (Lcom/mojang/serialization/Codec;Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_1
+       1: invokestatic  #162                // InterfaceMethod tagCodec:(Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+       4: getstatic     #244                // Field net/minecraft/nbt/NbtOps.INSTANCE:Lnet/minecraft/nbt/NbtOps;
+       7: aload_0
+       8: invokestatic  #246                // InterfaceMethod fromCodec:(Lcom/mojang/serialization/DynamicOps;Lcom/mojang/serialization/Codec;)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+      11: invokeinterface #249,  2          // InterfaceMethod net/minecraft/network/codec/StreamCodec.apply:(Lnet/minecraft/network/codec/StreamCodec$CodecOperation;)Lnet/minecraft/network/codec/StreamCodec;
+      16: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, T> fromCodecWithRegistriesTrusted(com.mojang.serialization.Codec<T>);
+    descriptor: (Lcom/mojang/serialization/Codec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: invokedynamic #210,  0            // InvokeDynamic #2:get:()Ljava/util/function/Supplier;
+       6: invokestatic  #254                // InterfaceMethod fromCodecWithRegistries:(Lcom/mojang/serialization/Codec;Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+       9: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, T> fromCodecWithRegistries(com.mojang.serialization.Codec<T>);
+    descriptor: (Lcom/mojang/serialization/Codec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: invokedynamic #221,  0            // InvokeDynamic #3:get:()Ljava/util/function/Supplier;
+       6: invokestatic  #254                // InterfaceMethod fromCodecWithRegistries:(Lcom/mojang/serialization/Codec;Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+       9: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, T> fromCodecWithRegistries(com.mojang.serialization.Codec<T>, java.util.function.Supplier<net.minecraft.nbt.NbtAccounter>);
+    descriptor: (Lcom/mojang/serialization/Codec;Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_1
+       1: invokestatic  #162                // InterfaceMethod tagCodec:(Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+       4: astore_2
+       5: new           #41                 // class net/minecraft/network/codec/ByteBufCodecs$18
+       8: dup
+       9: aload_2
+      10: aload_0
+      11: invokespecial #258                // Method net/minecraft/network/codec/ByteBufCodecs$18."<init>":(Lnet/minecraft/network/codec/StreamCodec;Lcom/mojang/serialization/Codec;)V
+      14: areturn
+
+  public static <B extends io.netty.buffer.ByteBuf, V> net.minecraft.network.codec.StreamCodec<B, java.util.Optional<V>> optional(net.minecraft.network.codec.StreamCodec<? super B, V>);
+    descriptor: (Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #31                 // class net/minecraft/network/codec/ByteBufCodecs$23
+       3: dup
+       4: aload_0
+       5: invokespecial #264                // Method net/minecraft/network/codec/ByteBufCodecs$23."<init>":(Lnet/minecraft/network/codec/StreamCodec;)V
+       8: areturn
+
+  public static int readCount(io.netty.buffer.ByteBuf, int);
+    descriptor: (Lio/netty/buffer/ByteBuf;I)I
+    Code:
+       0: aload_0
+       1: invokestatic  #274                // Method net/minecraft/network/VarInt.read:(Lio/netty/buffer/ByteBuf;)I
+       4: istore_2
+       5: iload_2
+       6: iload_1
+       7: if_icmple     25
+      10: new           #276                // class io/netty/handler/codec/DecoderException
+      13: dup
+      14: iload_2
+      15: iload_1
+      16: invokedynamic #288,  0            // InvokeDynamic #5:makeConcatWithConstants:(II)Ljava/lang/String;
+      21: invokespecial #291                // Method io/netty/handler/codec/DecoderException."<init>":(Ljava/lang/String;)V
+      24: athrow
+      25: iload_2
+      26: ireturn
+
+  public static void writeCount(io.netty.buffer.ByteBuf, int, int);
+    descriptor: (Lio/netty/buffer/ByteBuf;II)V
+    Code:
+       0: iload_1
+       1: iload_2
+       2: if_icmple     20
+       5: new           #298                // class io/netty/handler/codec/EncoderException
+       8: dup
+       9: iload_1
+      10: iload_2
+      11: invokedynamic #288,  0            // InvokeDynamic #5:makeConcatWithConstants:(II)Ljava/lang/String;
+      16: invokespecial #299                // Method io/netty/handler/codec/EncoderException."<init>":(Ljava/lang/String;)V
+      19: athrow
+      20: aload_0
+      21: iload_1
+      22: invokestatic  #303                // Method net/minecraft/network/VarInt.write:(Lio/netty/buffer/ByteBuf;I)Lio/netty/buffer/ByteBuf;
+      25: pop
+      26: return
+
+  public static <B extends io.netty.buffer.ByteBuf, V, C extends java.util.Collection<V>> net.minecraft.network.codec.StreamCodec<B, C> collection(java.util.function.IntFunction<C>, net.minecraft.network.codec.StreamCodec<? super B, V>);
+    descriptor: (Ljava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: ldc_w         #309                // int 2147483647
+       5: invokestatic  #312                // InterfaceMethod collection:(Ljava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;I)Lnet/minecraft/network/codec/StreamCodec;
+       8: areturn
+
+  public static <B extends io.netty.buffer.ByteBuf, V, C extends java.util.Collection<V>> net.minecraft.network.codec.StreamCodec<B, C> collection(java.util.function.IntFunction<C>, net.minecraft.network.codec.StreamCodec<? super B, V>, int);
+    descriptor: (Ljava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;I)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #29                 // class net/minecraft/network/codec/ByteBufCodecs$24
+       3: dup
+       4: iload_2
+       5: aload_0
+       6: aload_1
+       7: invokespecial #318                // Method net/minecraft/network/codec/ByteBufCodecs$24."<init>":(ILjava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;)V
+      10: areturn
+
+  public static <B extends io.netty.buffer.ByteBuf, V, C extends java.util.Collection<V>> net.minecraft.network.codec.StreamCodec$CodecOperation<B, V, C> collection(java.util.function.IntFunction<C>);
+    descriptor: (Ljava/util/function/IntFunction;)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+    Code:
+       0: aload_0
+       1: invokedynamic #326,  0            // InvokeDynamic #6:apply:(Ljava/util/function/IntFunction;)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+       6: areturn
+
+  public static <B extends io.netty.buffer.ByteBuf, V, C extends java.util.Collection<V>> net.minecraft.network.codec.StreamCodec$CodecOperation<B, V, C> collection(java.util.function.IntFunction<C>, int);
+    descriptor: (Ljava/util/function/IntFunction;I)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokedynamic #335,  0            // InvokeDynamic #7:apply:(Ljava/util/function/IntFunction;I)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+       7: areturn
+
+  public static <B extends io.netty.buffer.ByteBuf, V> net.minecraft.network.codec.StreamCodec$CodecOperation<B, V, java.util.List<V>> list();
+    descriptor: ()Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+    Code:
+       0: invokedynamic #344,  0            // InvokeDynamic #8:apply:()Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+       5: areturn
+
+  public static <B extends io.netty.buffer.ByteBuf, V> net.minecraft.network.codec.StreamCodec$CodecOperation<B, V, java.util.List<V>> list(int);
+    descriptor: (I)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+    Code:
+       0: iload_0
+       1: invokedynamic #353,  0            // InvokeDynamic #9:apply:(I)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+       6: areturn
+
+  public static <B extends io.netty.buffer.ByteBuf, K, V, M extends java.util.Map<K, V>> net.minecraft.network.codec.StreamCodec<B, M> map(java.util.function.IntFunction<? extends M>, net.minecraft.network.codec.StreamCodec<? super B, K>, net.minecraft.network.codec.StreamCodec<? super B, V>);
+    descriptor: (Ljava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: ldc_w         #309                // int 2147483647
+       6: invokestatic  #360                // InterfaceMethod map:(Ljava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;Lnet/minecraft/network/codec/StreamCodec;I)Lnet/minecraft/network/codec/StreamCodec;
+       9: areturn
+
+  public static <B extends io.netty.buffer.ByteBuf, K, V, M extends java.util.Map<K, V>> net.minecraft.network.codec.StreamCodec<B, M> map(java.util.function.IntFunction<? extends M>, net.minecraft.network.codec.StreamCodec<? super B, K>, net.minecraft.network.codec.StreamCodec<? super B, V>, int);
+    descriptor: (Ljava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;Lnet/minecraft/network/codec/StreamCodec;I)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #27                 // class net/minecraft/network/codec/ByteBufCodecs$25
+       3: dup
+       4: iload_3
+       5: aload_1
+       6: aload_2
+       7: aload_0
+       8: invokespecial #366                // Method net/minecraft/network/codec/ByteBufCodecs$25."<init>":(ILnet/minecraft/network/codec/StreamCodec;Lnet/minecraft/network/codec/StreamCodec;Ljava/util/function/IntFunction;)V
+      11: areturn
+
+  public static <B extends io.netty.buffer.ByteBuf, L, R> net.minecraft.network.codec.StreamCodec<B, com.mojang.datafixers.util.Either<L, R>> either(net.minecraft.network.codec.StreamCodec<? super B, L>, net.minecraft.network.codec.StreamCodec<? super B, R>);
+    descriptor: (Lnet/minecraft/network/codec/StreamCodec;Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #25                 // class net/minecraft/network/codec/ByteBufCodecs$26
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: invokespecial #374                // Method net/minecraft/network/codec/ByteBufCodecs$26."<init>":(Lnet/minecraft/network/codec/StreamCodec;Lnet/minecraft/network/codec/StreamCodec;)V
+       9: areturn
+
+  public static <B extends io.netty.buffer.ByteBuf, V> net.minecraft.network.codec.StreamCodec$CodecOperation<B, V, V> lengthPrefixed(int, java.util.function.BiFunction<B, io.netty.buffer.ByteBuf, B>);
+    descriptor: (ILjava/util/function/BiFunction;)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+    Code:
+       0: iload_0
+       1: aload_1
+       2: invokedynamic #387,  0            // InvokeDynamic #10:apply:(ILjava/util/function/BiFunction;)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+       7: areturn
+
+  public static <V> net.minecraft.network.codec.StreamCodec$CodecOperation<io.netty.buffer.ByteBuf, V, V> lengthPrefixed(int);
+    descriptor: (I)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+    Code:
+       0: iload_0
+       1: invokedynamic #401,  0            // InvokeDynamic #11:apply:()Ljava/util/function/BiFunction;
+       6: invokestatic  #403                // InterfaceMethod lengthPrefixed:(ILjava/util/function/BiFunction;)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+       9: areturn
+
+  public static <V> net.minecraft.network.codec.StreamCodec$CodecOperation<net.minecraft.network.RegistryFriendlyByteBuf, V, V> registryFriendlyLengthPrefixed(int);
+    descriptor: (I)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+    Code:
+       0: iload_0
+       1: invokedynamic #412,  0            // InvokeDynamic #12:apply:()Ljava/util/function/BiFunction;
+       6: invokestatic  #403                // InterfaceMethod lengthPrefixed:(ILjava/util/function/BiFunction;)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+       9: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, T> idMapper(java.util.function.IntFunction<T>, java.util.function.ToIntFunction<T>);
+    descriptor: (Ljava/util/function/IntFunction;Ljava/util/function/ToIntFunction;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #21                 // class net/minecraft/network/codec/ByteBufCodecs$28
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: invokespecial #420                // Method net/minecraft/network/codec/ByteBufCodecs$28."<init>":(Ljava/util/function/IntFunction;Ljava/util/function/ToIntFunction;)V
+       9: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, T> idMapper(net.minecraft.core.IdMap<T>);
+    descriptor: (Lnet/minecraft/core/IdMap;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: dup
+       2: invokestatic  #431                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       5: pop
+       6: invokedynamic #442,  0            // InvokeDynamic #13:apply:(Lnet/minecraft/core/IdMap;)Ljava/util/function/IntFunction;
+      11: aload_0
+      12: dup
+      13: invokestatic  #431                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+      16: pop
+      17: invokedynamic #452,  0            // InvokeDynamic #14:applyAsInt:(Lnet/minecraft/core/IdMap;)Ljava/util/function/ToIntFunction;
+      22: invokestatic  #454                // InterfaceMethod idMapper:(Ljava/util/function/IntFunction;Ljava/util/function/ToIntFunction;)Lnet/minecraft/network/codec/StreamCodec;
+      25: areturn
+
+  private static <T, R> net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, R> registry(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>>, java.util.function.Function<net.minecraft.core.Registry<T>, net.minecraft.core.IdMap<R>>);
+    descriptor: (Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Function;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #19                 // class net/minecraft/network/codec/ByteBufCodecs$29
+       3: dup
+       4: aload_1
+       5: aload_0
+       6: invokespecial #464                // Method net/minecraft/network/codec/ByteBufCodecs$29."<init>":(Ljava/util/function/Function;Lnet/minecraft/resources/ResourceKey;)V
+       9: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, T> registry(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>>);
+    descriptor: (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: invokedynamic #477,  0            // InvokeDynamic #15:apply:()Ljava/util/function/Function;
+       6: invokestatic  #479                // InterfaceMethod registry:(Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Function;)Lnet/minecraft/network/codec/StreamCodec;
+       9: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.core.Holder<T>> holderRegistry(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>>);
+    descriptor: (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: invokedynamic #489,  0            // InvokeDynamic #16:apply:()Ljava/util/function/Function;
+       6: invokestatic  #479                // InterfaceMethod registry:(Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Function;)Lnet/minecraft/network/codec/StreamCodec;
+       9: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.core.Holder<T>> holder(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>);
+    descriptor: (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #17                 // class net/minecraft/network/codec/ByteBufCodecs$30
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: invokespecial #496                // Method net/minecraft/network/codec/ByteBufCodecs$30."<init>":(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/network/codec/StreamCodec;)V
+       9: areturn
+
+  public static <T> net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.core.HolderSet<T>> holderSet(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>>);
+    descriptor: (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #15                 // class net/minecraft/network/codec/ByteBufCodecs$31
+       3: dup
+       4: aload_0
+       5: invokespecial #502                // Method net/minecraft/network/codec/ByteBufCodecs$31."<init>":(Lnet/minecraft/resources/ResourceKey;)V
+       8: areturn
+
+  public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, com.google.gson.JsonElement> lenientJson(int);
+    descriptor: (I)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #9                  // class net/minecraft/network/codec/ByteBufCodecs$34
+       3: dup
+       4: iload_0
+       5: invokespecial #505                // Method net/minecraft/network/codec/ByteBufCodecs$34."<init>":(I)V
+       8: areturn
+
+  private static net.minecraft.core.IdMap lambda$registry$0(net.minecraft.core.Registry);
+    descriptor: (Lnet/minecraft/core/Registry;)Lnet/minecraft/core/IdMap;
+    Code:
+       0: aload_0
+       1: areturn
+
+  private static net.minecraft.network.RegistryFriendlyByteBuf lambda$registryFriendlyLengthPrefixed$0(net.minecraft.network.RegistryFriendlyByteBuf, io.netty.buffer.ByteBuf);
+    descriptor: (Lnet/minecraft/network/RegistryFriendlyByteBuf;Lio/netty/buffer/ByteBuf;)Lnet/minecraft/network/RegistryFriendlyByteBuf;
+    Code:
+       0: new           #509                // class net/minecraft/network/RegistryFriendlyByteBuf
+       3: dup
+       4: aload_1
+       5: aload_0
+       6: invokevirtual #513                // Method net/minecraft/network/RegistryFriendlyByteBuf.registryAccess:()Lnet/minecraft/core/RegistryAccess;
+       9: invokespecial #516                // Method net/minecraft/network/RegistryFriendlyByteBuf."<init>":(Lio/netty/buffer/ByteBuf;Lnet/minecraft/core/RegistryAccess;)V
+      12: areturn
+
+  private static io.netty.buffer.ByteBuf lambda$lengthPrefixed$1(io.netty.buffer.ByteBuf, io.netty.buffer.ByteBuf);
+    descriptor: (Lio/netty/buffer/ByteBuf;Lio/netty/buffer/ByteBuf;)Lio/netty/buffer/ByteBuf;
+    Code:
+       0: aload_1
+       1: areturn
+
+  private static net.minecraft.network.codec.StreamCodec lambda$lengthPrefixed$0(int, java.util.function.BiFunction, net.minecraft.network.codec.StreamCodec);
+    descriptor: (ILjava/util/function/BiFunction;Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #23                 // class net/minecraft/network/codec/ByteBufCodecs$27
+       3: dup
+       4: iload_0
+       5: aload_1
+       6: aload_2
+       7: invokespecial #522                // Method net/minecraft/network/codec/ByteBufCodecs$27."<init>":(ILjava/util/function/BiFunction;Lnet/minecraft/network/codec/StreamCodec;)V
+      10: areturn
+
+  private static net.minecraft.network.codec.StreamCodec lambda$list$1(int, net.minecraft.network.codec.StreamCodec);
+    descriptor: (ILnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: invokedynamic #531,  0            // InvokeDynamic #17:apply:()Ljava/util/function/IntFunction;
+       5: aload_1
+       6: iload_0
+       7: invokestatic  #312                // InterfaceMethod collection:(Ljava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;I)Lnet/minecraft/network/codec/StreamCodec;
+      10: areturn
+
+  private static net.minecraft.network.codec.StreamCodec lambda$list$0(net.minecraft.network.codec.StreamCodec);
+    descriptor: (Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: invokedynamic #531,  0            // InvokeDynamic #17:apply:()Ljava/util/function/IntFunction;
+       5: aload_0
+       6: invokestatic  #533                // InterfaceMethod collection:(Ljava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+       9: areturn
+
+  private static net.minecraft.network.codec.StreamCodec lambda$collection$1(java.util.function.IntFunction, int, net.minecraft.network.codec.StreamCodec);
+    descriptor: (Ljava/util/function/IntFunction;ILnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: aload_2
+       2: iload_1
+       3: invokestatic  #312                // InterfaceMethod collection:(Ljava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;I)Lnet/minecraft/network/codec/StreamCodec;
+       6: areturn
+
+  private static net.minecraft.network.codec.StreamCodec lambda$collection$0(java.util.function.IntFunction, net.minecraft.network.codec.StreamCodec);
+    descriptor: (Ljava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #533                // InterfaceMethod collection:(Ljava/util/function/IntFunction;Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+       5: areturn
+
+  private static net.minecraft.network.codec.StreamCodec lambda$fromCodec$0(com.mojang.serialization.Codec, com.mojang.serialization.DynamicOps, net.minecraft.network.codec.StreamCodec);
+    descriptor: (Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/DynamicOps;Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+    Code:
+       0: new           #43                 // class net/minecraft/network/codec/ByteBufCodecs$17
+       3: dup
+       4: aload_2
+       5: aload_0
+       6: aload_1
+       7: invokespecial #536                // Method net/minecraft/network/codec/ByteBufCodecs$17."<init>":(Lnet/minecraft/network/codec/StreamCodec;Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/DynamicOps;)V
+      10: areturn
+
+  private static net.minecraft.nbt.Tag lambda$compoundTagCodec$1(net.minecraft.nbt.CompoundTag);
+    descriptor: (Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/Tag;
+    Code:
+       0: aload_0
+       1: areturn
+
+  private static net.minecraft.nbt.CompoundTag lambda$compoundTagCodec$0(net.minecraft.nbt.Tag);
+    descriptor: (Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/CompoundTag;
+    Code:
+       0: aload_0
+       1: instanceof    #540                // class net/minecraft/nbt/CompoundTag
+       4: ifeq          14
+       7: aload_0
+       8: checkcast     #540                // class net/minecraft/nbt/CompoundTag
+      11: astore_1
+      12: aload_1
+      13: areturn
+      14: new           #276                // class io/netty/handler/codec/DecoderException
+      17: dup
+      18: aload_0
+      19: invokestatic  #546                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      22: invokedynamic #551,  0            // InvokeDynamic #18:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      27: invokespecial #291                // Method io/netty/handler/codec/DecoderException."<init>":(Ljava/lang/String;)V
+      30: athrow
+
+  private static java.lang.Integer lambda$static$1(java.util.OptionalInt);
+    descriptor: (Ljava/util/OptionalInt;)Ljava/lang/Integer;
+    Code:
+       0: aload_0
+       1: invokevirtual #561                // Method java/util/OptionalInt.isPresent:()Z
+       4: ifeq          16
+       7: aload_0
+       8: invokevirtual #565                // Method java/util/OptionalInt.getAsInt:()I
+      11: iconst_1
+      12: iadd
+      13: goto          17
+      16: iconst_0
+      17: invokestatic  #570                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      20: areturn
+
+  private static java.util.OptionalInt lambda$static$0(java.lang.Integer);
+    descriptor: (Ljava/lang/Integer;)Ljava/util/OptionalInt;
+    Code:
+       0: aload_0
+       1: invokevirtual #577                // Method java/lang/Integer.intValue:()I
+       4: ifne          13
+       7: invokestatic  #581                // Method java/util/OptionalInt.empty:()Ljava/util/OptionalInt;
+      10: goto          22
+      13: aload_0
+      14: invokevirtual #577                // Method java/lang/Integer.intValue:()I
+      17: iconst_1
+      18: isub
+      19: invokestatic  #585                // Method java/util/OptionalInt.of:(I)Ljava/util/OptionalInt;
+      22: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: new           #75                 // class net/minecraft/network/codec/ByteBufCodecs$1
+       3: dup
+       4: invokespecial #591                // Method net/minecraft/network/codec/ByteBufCodecs$1."<init>":()V
+       7: putstatic     #593                // Field BOOL:Lnet/minecraft/network/codec/StreamCodec;
+      10: new           #73                 // class net/minecraft/network/codec/ByteBufCodecs$2
+      13: dup
+      14: invokespecial #594                // Method net/minecraft/network/codec/ByteBufCodecs$2."<init>":()V
+      17: putstatic     #596                // Field BYTE:Lnet/minecraft/network/codec/StreamCodec;
+      20: getstatic     #596                // Field BYTE:Lnet/minecraft/network/codec/StreamCodec;
+      23: invokedynamic #606,  0            // InvokeDynamic #19:apply:()Ljava/util/function/Function;
+      28: invokedynamic #614,  0            // InvokeDynamic #20:apply:()Ljava/util/function/Function;
+      33: invokeinterface #192,  3          // InterfaceMethod net/minecraft/network/codec/StreamCodec.map:(Ljava/util/function/Function;Ljava/util/function/Function;)Lnet/minecraft/network/codec/StreamCodec;
+      38: putstatic     #616                // Field ROTATION_BYTE:Lnet/minecraft/network/codec/StreamCodec;
+      41: new           #71                 // class net/minecraft/network/codec/ByteBufCodecs$3
+      44: dup
+      45: invokespecial #617                // Method net/minecraft/network/codec/ByteBufCodecs$3."<init>":()V
+      48: putstatic     #619                // Field SHORT:Lnet/minecraft/network/codec/StreamCodec;
+      51: new           #69                 // class net/minecraft/network/codec/ByteBufCodecs$4
+      54: dup
+      55: invokespecial #620                // Method net/minecraft/network/codec/ByteBufCodecs$4."<init>":()V
+      58: putstatic     #622                // Field UNSIGNED_SHORT:Lnet/minecraft/network/codec/StreamCodec;
+      61: new           #67                 // class net/minecraft/network/codec/ByteBufCodecs$5
+      64: dup
+      65: invokespecial #623                // Method net/minecraft/network/codec/ByteBufCodecs$5."<init>":()V
+      68: putstatic     #625                // Field INT:Lnet/minecraft/network/codec/StreamCodec;
+      71: new           #65                 // class net/minecraft/network/codec/ByteBufCodecs$6
+      74: dup
+      75: invokespecial #626                // Method net/minecraft/network/codec/ByteBufCodecs$6."<init>":()V
+      78: putstatic     #628                // Field VAR_INT:Lnet/minecraft/network/codec/StreamCodec;
+      81: getstatic     #628                // Field VAR_INT:Lnet/minecraft/network/codec/StreamCodec;
+      84: invokedynamic #633,  0            // InvokeDynamic #21:apply:()Ljava/util/function/Function;
+      89: invokedynamic #638,  0            // InvokeDynamic #22:apply:()Ljava/util/function/Function;
+      94: invokeinterface #192,  3          // InterfaceMethod net/minecraft/network/codec/StreamCodec.map:(Ljava/util/function/Function;Ljava/util/function/Function;)Lnet/minecraft/network/codec/StreamCodec;
+      99: putstatic     #640                // Field OPTIONAL_VAR_INT:Lnet/minecraft/network/codec/StreamCodec;
+     102: new           #63                 // class net/minecraft/network/codec/ByteBufCodecs$7
+     105: dup
+     106: invokespecial #641                // Method net/minecraft/network/codec/ByteBufCodecs$7."<init>":()V
+     109: putstatic     #643                // Field LONG:Lnet/minecraft/network/codec/StreamCodec;
+     112: new           #61                 // class net/minecraft/network/codec/ByteBufCodecs$8
+     115: dup
+     116: invokespecial #644                // Method net/minecraft/network/codec/ByteBufCodecs$8."<init>":()V
+     119: putstatic     #646                // Field VAR_LONG:Lnet/minecraft/network/codec/StreamCodec;
+     122: new           #59                 // class net/minecraft/network/codec/ByteBufCodecs$9
+     125: dup
+     126: invokespecial #647                // Method net/minecraft/network/codec/ByteBufCodecs$9."<init>":()V
+     129: putstatic     #649                // Field FLOAT:Lnet/minecraft/network/codec/StreamCodec;
+     132: new           #57                 // class net/minecraft/network/codec/ByteBufCodecs$10
+     135: dup
+     136: invokespecial #650                // Method net/minecraft/network/codec/ByteBufCodecs$10."<init>":()V
+     139: putstatic     #652                // Field DOUBLE:Lnet/minecraft/network/codec/StreamCodec;
+     142: new           #53                 // class net/minecraft/network/codec/ByteBufCodecs$12
+     145: dup
+     146: invokespecial #653                // Method net/minecraft/network/codec/ByteBufCodecs$12."<init>":()V
+     149: putstatic     #655                // Field BYTE_ARRAY:Lnet/minecraft/network/codec/StreamCodec;
+     152: new           #51                 // class net/minecraft/network/codec/ByteBufCodecs$13
+     155: dup
+     156: invokespecial #656                // Method net/minecraft/network/codec/ByteBufCodecs$13."<init>":()V
+     159: putstatic     #658                // Field LONG_ARRAY:Lnet/minecraft/network/codec/StreamCodec;
+     162: sipush        32767
+     165: invokestatic  #660                // InterfaceMethod stringUtf8:(I)Lnet/minecraft/network/codec/StreamCodec;
+     168: putstatic     #662                // Field STRING_UTF8:Lnet/minecraft/network/codec/StreamCodec;
+     171: invokedynamic #221,  0            // InvokeDynamic #3:get:()Ljava/util/function/Supplier;
+     176: invokestatic  #162                // InterfaceMethod tagCodec:(Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+     179: putstatic     #664                // Field TAG:Lnet/minecraft/network/codec/StreamCodec;
+     182: invokedynamic #210,  0            // InvokeDynamic #2:get:()Ljava/util/function/Supplier;
+     187: invokestatic  #162                // InterfaceMethod tagCodec:(Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+     190: putstatic     #666                // Field TRUSTED_TAG:Lnet/minecraft/network/codec/StreamCodec;
+     193: invokedynamic #221,  0            // InvokeDynamic #3:get:()Ljava/util/function/Supplier;
+     198: invokestatic  #668                // InterfaceMethod compoundTagCodec:(Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+     201: putstatic     #670                // Field COMPOUND_TAG:Lnet/minecraft/network/codec/StreamCodec;
+     204: invokedynamic #210,  0            // InvokeDynamic #2:get:()Ljava/util/function/Supplier;
+     209: invokestatic  #668                // InterfaceMethod compoundTagCodec:(Ljava/util/function/Supplier;)Lnet/minecraft/network/codec/StreamCodec;
+     212: putstatic     #672                // Field TRUSTED_COMPOUND_TAG:Lnet/minecraft/network/codec/StreamCodec;
+     215: new           #39                 // class net/minecraft/network/codec/ByteBufCodecs$19
+     218: dup
+     219: invokespecial #673                // Method net/minecraft/network/codec/ByteBufCodecs$19."<init>":()V
+     222: putstatic     #675                // Field OPTIONAL_COMPOUND_TAG:Lnet/minecraft/network/codec/StreamCodec;
+     225: new           #37                 // class net/minecraft/network/codec/ByteBufCodecs$20
+     228: dup
+     229: invokespecial #676                // Method net/minecraft/network/codec/ByteBufCodecs$20."<init>":()V
+     232: putstatic     #678                // Field VECTOR3F:Lnet/minecraft/network/codec/StreamCodec;
+     235: new           #35                 // class net/minecraft/network/codec/ByteBufCodecs$21
+     238: dup
+     239: invokespecial #679                // Method net/minecraft/network/codec/ByteBufCodecs$21."<init>":()V
+     242: putstatic     #681                // Field QUATERNIONF:Lnet/minecraft/network/codec/StreamCodec;
+     245: new           #33                 // class net/minecraft/network/codec/ByteBufCodecs$22
+     248: dup
+     249: invokespecial #682                // Method net/minecraft/network/codec/ByteBufCodecs$22."<init>":()V
+     252: putstatic     #684                // Field CONTAINER_ID:Lnet/minecraft/network/codec/StreamCodec;
+     255: new           #13                 // class net/minecraft/network/codec/ByteBufCodecs$32
+     258: dup
+     259: invokespecial #685                // Method net/minecraft/network/codec/ByteBufCodecs$32."<init>":()V
+     262: putstatic     #687                // Field GAME_PROFILE_PROPERTIES:Lnet/minecraft/network/codec/StreamCodec;
+     265: bipush        16
+     267: invokestatic  #660                // InterfaceMethod stringUtf8:(I)Lnet/minecraft/network/codec/StreamCodec;
+     270: putstatic     #689                // Field PLAYER_NAME:Lnet/minecraft/network/codec/StreamCodec;
+     273: getstatic     #694                // Field net/minecraft/core/UUIDUtil.STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;
+     276: invokedynamic #704,  0            // InvokeDynamic #23:apply:()Ljava/util/function/Function;
+     281: getstatic     #689                // Field PLAYER_NAME:Lnet/minecraft/network/codec/StreamCodec;
+     284: invokedynamic #712,  0            // InvokeDynamic #24:apply:()Ljava/util/function/Function;
+     289: getstatic     #687                // Field GAME_PROFILE_PROPERTIES:Lnet/minecraft/network/codec/StreamCodec;
+     292: invokedynamic #720,  0            // InvokeDynamic #25:apply:()Ljava/util/function/Function;
+     297: invokedynamic #731,  0            // InvokeDynamic #26:apply:()Lcom/mojang/datafixers/util/Function3;
+     302: invokestatic  #735                // InterfaceMethod net/minecraft/network/codec/StreamCodec.composite:(Lnet/minecraft/network/codec/StreamCodec;Ljava/util/function/Function;Lnet/minecraft/network/codec/StreamCodec;Ljava/util/function/Function;Lnet/minecraft/network/codec/StreamCodec;Ljava/util/function/Function;Lcom/mojang/datafixers/util/Function3;)Lnet/minecraft/network/codec/StreamCodec;
+     305: putstatic     #737                // Field GAME_PROFILE:Lnet/minecraft/network/codec/StreamCodec;
+     308: new           #11                 // class net/minecraft/network/codec/ByteBufCodecs$33
+     311: dup
+     312: invokespecial #738                // Method net/minecraft/network/codec/ByteBufCodecs$33."<init>":()V
+     315: putstatic     #740                // Field RGB_COLOR:Lnet/minecraft/network/codec/StreamCodec;
+     318: return
+}

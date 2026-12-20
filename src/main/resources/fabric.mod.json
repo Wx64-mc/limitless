@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "limitless",
+  "version": "${version}",
+  "name": "LIMITLESS",
+  "description": "",
+  "authors": ["Wx64 (founder)"],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/limitless/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.github.limitless.client.LimitlessMainDataGenerator"
+    ],
+    "client": [
+      "com.github.limitless.client.LimitlessMainClient"
+    ],
+    "main": [
+      "com.github.limitless.LimitlessMain"
+    ]
+  },
+  "mixins": [
+    "limitless.mixins.json",
+    {
+      "config": "limitless.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

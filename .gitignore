@@ -1,4 +1,6 @@
-/.idea/
 /versions/
 /run/
 /build/
+/gradle/
+/.idea/
+/.gradle/

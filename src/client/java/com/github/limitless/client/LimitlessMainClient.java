@@ -42,8 +42,8 @@ public class LimitlessMainClient implements ClientModInitializer {
             new CommandGC(),
             new CommandChinese(),
             new CommandFakeGamemode(),
-            new CommandAttribute()
-            //new CommandItem()
+            new CommandAttribute(),
+            new CommandMisc()
     );
 
     @Override

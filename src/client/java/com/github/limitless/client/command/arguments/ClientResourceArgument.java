@@ -42,6 +42,7 @@ public class ClientResourceArgument<T> implements ArgumentType<Holder.Reference<
             final CommandContext<FabricClientCommandSource> context, final String name, final ResourceKey<Registry<T>> registryKey
     ) throws CommandSyntaxException {
 
+        //I cannot ensure whether it needs UNCHECKED mark
         @SuppressWarnings("unchecked")
         Holder.Reference<T> argument = context.getArgument(name, Holder.Reference.class);
 

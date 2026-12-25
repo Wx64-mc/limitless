@@ -22,10 +22,16 @@ public class ItemStackArgument implements ArgumentType<ItemStack> {
     @Override
     public <S> ItemStack parse(StringReader reader, S source) {
         assert source instanceof FabricClientCommandSource;
-        Holder<Item> itemHolder = BuiltInRegistries.ITEM.holderByNameCodec()
-                .parse(NbtOps.INSTANCE, StringTag.valueOf(reader.getString()))
+
+        /*
+        itemHolder = BuiltInRegistries.ITEM.holderByNameCodec()
+                .parse(NbtOps.INSTANCE, StringTag.valueOf("stone[enchantments={}]"))
                 .getOrThrow();
-        return new ItemStack(itemHolder);
+         */
+
+        return ItemStack.CODEC
+                .parse(NbtOps.INSTANCE, StringTag.valueOf(reader.getRemaining()))
+                .getOrThrow(IllegalStateException::new);
     }
 
     public static ItemStackArgument itemStack() {

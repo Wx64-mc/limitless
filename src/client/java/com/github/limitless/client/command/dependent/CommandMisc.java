@@ -2,6 +2,7 @@ package com.github.limitless.client.command.dependent;
 
 import com.github.limitless.client.command.BasicDependentCommand;
 import com.github.limitless.client.command.arguments.ClientResourceArgument;
+import com.github.limitless.client.command.arguments.ItemStackArgument;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -29,7 +30,7 @@ public class CommandMisc implements BasicDependentCommand {
                         .then(literal("attribute")
                                 .then(argument("name", ClientResourceArgument.resource(buildContext, Registries.ATTRIBUTE))
                                         .executes(context ->{
-                                            Holder.Reference<Attribute> attributeRef = ClientResourceArgument.getResource(context,"target",Registries.ATTRIBUTE);
+                                            Holder.Reference<Attribute> attributeRef = ClientResourceArgument.getResource(context,"name",Registries.ATTRIBUTE);
                                             AttributeInstance attributeInstance = context.getSource().getPlayer().getAttribute(attributeRef);
                                             if (attributeInstance != null) {
                                                 attributeInstance.setBaseValue(0.1);
@@ -47,6 +48,18 @@ public class CommandMisc implements BasicDependentCommand {
                                             Inventory inventory = context.getSource().getPlayer().getInventory();
                                             inventory.setSelectedItem(new ItemStack(itemRef.value(),1));
                                             return inventory.getSelectedItem().getItem() == itemRef.value() ? 1 : 0;
+                                        })
+                                )
+                        )
+
+
+                        //Deprecated Command Fork
+                        .then(literal("item2")
+                                .then(argument("predicate", ItemStackArgument.itemStack())
+                                        .executes(context -> {
+                                            ItemStack itemStack = ItemStackArgument.getItemStack(context,"predicate");
+                                            context.getSource().getPlayer().getInventory().setSelectedItem(itemStack);
+                                            return context.getSource().getPlayer().getInventory().getSelectedItem() == itemStack ? 1 : 0;
                                         })
                                 )
                         )

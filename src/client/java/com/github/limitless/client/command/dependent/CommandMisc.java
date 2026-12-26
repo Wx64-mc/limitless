@@ -5,10 +5,14 @@ import com.github.limitless.client.command.arguments.ClientResourceArgument;
 import com.github.limitless.client.command.arguments.ItemStackArgument;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.serialization.DataResult;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -53,13 +57,14 @@ public class CommandMisc implements BasicDependentCommand {
                         )
 
 
-                        //Deprecated Command Fork
+                        //Test required.
                         .then(literal("item2")
                                 .then(argument("predicate", ItemStackArgument.itemStack())
                                         .executes(context -> {
+                                            Inventory inventory = context.getSource().getPlayer().getInventory();
                                             ItemStack itemStack = ItemStackArgument.getItemStack(context,"predicate");
-                                            context.getSource().getPlayer().getInventory().setSelectedItem(itemStack);
-                                            return context.getSource().getPlayer().getInventory().getSelectedItem() == itemStack ? 1 : 0;
+                                            inventory.setSelectedItem(itemStack);
+                                            return inventory.getSelectedItem() == itemStack ? 1 : 0;
                                         })
                                 )
                         )

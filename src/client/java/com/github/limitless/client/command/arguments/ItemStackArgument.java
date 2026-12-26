@@ -3,12 +3,11 @@ package com.github.limitless.client.command.arguments;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.nbt.StringTag;
-import net.minecraft.world.item.Item;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.commands.arguments.item.ItemParser;
 import net.minecraft.world.item.ItemStack;
 
 public class ItemStackArgument implements ArgumentType<ItemStack> {
@@ -20,18 +19,13 @@ public class ItemStackArgument implements ArgumentType<ItemStack> {
     }
 
     @Override
-    public <S> ItemStack parse(StringReader reader, S source) {
+    public <S> ItemStack parse(StringReader reader, S source) throws CommandSyntaxException {
         assert source instanceof FabricClientCommandSource;
-
-        /*
-        itemHolder = BuiltInRegistries.ITEM.holderByNameCodec()
-                .parse(NbtOps.INSTANCE, StringTag.valueOf("stone[enchantments={}]"))
-                .getOrThrow();
-         */
-
-        return ItemStack.CODEC
-                .parse(NbtOps.INSTANCE, StringTag.valueOf(reader.getRemaining()))
-                .getOrThrow(IllegalStateException::new);
+        FabricClientCommandSource castedSource = (FabricClientCommandSource) source;
+        ClientLevel level = Minecraft.getInstance().level;
+        assert level != null;
+        ItemParser parser = new ItemParser(level.registryAccess());
+        return parser.parse(reader).createItemStack(1);
     }
 
     public static ItemStackArgument itemStack() {

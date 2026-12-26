@@ -21,7 +21,6 @@ public class ItemStackArgument implements ArgumentType<ItemStack> {
     @Override
     public <S> ItemStack parse(StringReader reader, S source) throws CommandSyntaxException {
         assert source instanceof FabricClientCommandSource;
-        FabricClientCommandSource castedSource = (FabricClientCommandSource) source;
         ClientLevel level = Minecraft.getInstance().level;
         assert level != null;
         ItemParser parser = new ItemParser(level.registryAccess());

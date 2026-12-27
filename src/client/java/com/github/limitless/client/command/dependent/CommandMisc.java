@@ -2,8 +2,9 @@ package com.github.limitless.client.command.dependent;
 
 import com.github.limitless.client.command.BasicDependentCommand;
 import com.github.limitless.client.command.arguments.ClientResourceArgument;
-import com.github.limitless.client.command.arguments.ItemStackArgument;
+import com.github.limitless.client.command.arguments.ItemInputArgument;
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
@@ -13,7 +14,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
@@ -41,16 +41,26 @@ public class CommandMisc implements BasicDependentCommand {
                                         })
                                 )
                         )
-
-                        //Test required.
-                        .then(literal("item2")
-                                .then(argument("predicate", ItemStackArgument.itemStack())
+                        .then(literal("item")
+                                .then(argument("predicate", ItemInputArgument.itemInput())
                                         .executes(context -> {
                                             Inventory inventory = context.getSource().getPlayer().getInventory();
-                                            ItemStack itemStack = ItemStackArgument.getItemStack(context,"predicate");
+                                            ItemStack itemStack = ItemInputArgument.getItemStack(context,"predicate");
                                             inventory.setSelectedItem(itemStack);
                                             return inventory.getSelectedItem() == itemStack ? 1 : 0;
                                         })
+                                        .then(argument("count", IntegerArgumentType.integer())
+                                                .executes(context -> {
+                                                    Inventory inventory = context.getSource().getPlayer().getInventory();
+                                                    ItemStack itemStack = ItemInputArgument.getItemStack(
+                                                            context,
+                                                            "predicate",
+                                                            IntegerArgumentType.getInteger(context,"count")
+                                                    );
+                                                    inventory.setSelectedItem(itemStack);
+                                                    return inventory.getSelectedItem() == itemStack ? 1 : 0;
+                                                })
+                                        )
                                 )
                         )
                 )

@@ -41,17 +41,6 @@ public class CommandMisc implements BasicDependentCommand {
                                         })
                                 )
                         )
-                        .then(literal("item")
-                                .then(argument("name", ClientResourceArgument.resource(buildContext, Registries.ITEM))
-                                        .executes(context -> {
-                                            Holder.Reference<Item> itemRef = ClientResourceArgument.getResource(context,"name", Registries.ITEM);
-                                            Inventory inventory = context.getSource().getPlayer().getInventory();
-                                            inventory.setSelectedItem(new ItemStack(itemRef.value(),1));
-                                            return inventory.getSelectedItem().getItem() == itemRef.value() ? 1 : 0;
-                                        })
-                                )
-                        )
-
 
                         //Test required.
                         .then(literal("item2")

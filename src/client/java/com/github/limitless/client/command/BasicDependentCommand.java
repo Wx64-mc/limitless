@@ -4,13 +4,13 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
-import org.spongepowered.asm.mixin.Mutable;
 
 public interface BasicDependentCommand {
     class MethodNotOverriddenException extends RuntimeException {
         public MethodNotOverriddenException() {super();}
 
         //I think its name is a good description
+        @SuppressWarnings("unused")
         public MethodNotOverriddenException(String message) {super(message);}
     }
     MethodNotOverriddenException FORK_FAILURE = new MethodNotOverriddenException();
